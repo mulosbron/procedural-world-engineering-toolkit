@@ -1,0 +1,26 @@
+{
+  "name": "dungeon",
+  "edge_socket": "wall",
+  "open_sockets": ["hall", "room"],
+  "socket_pairs": [["wall", "wall"], ["hall", "hall"], ["room", "room"]],
+  "modules": [
+    {"id": "rock", "glyph": " ", "weight": 3.0,
+     "sockets": {"n": "wall", "e": "wall", "s": "wall", "w": "wall"}},
+    {"id": "hall_straight", "rotations": 2, "glyphs": ["│", "─"], "weight": 3.0,
+     "sockets": {"n": "hall", "e": "wall", "s": "hall", "w": "wall"}},
+    {"id": "hall_corner", "rotations": 4, "glyphs": ["└", "┌", "┐", "┘"], "weight": 2.0,
+     "sockets": {"n": "hall", "e": "hall", "s": "wall", "w": "wall"}},
+    {"id": "hall_tee", "rotations": 4, "glyphs": ["┴", "├", "┬", "┤"], "weight": 1.2,
+     "sockets": {"n": "hall", "e": "hall", "s": "wall", "w": "hall"}},
+    {"id": "dead_end", "rotations": 4, "glyphs": ["╵", "╶", "╷", "╴"], "weight": 0.2,
+     "sockets": {"n": "hall", "e": "wall", "s": "wall", "w": "wall"}},
+    {"id": "room_center", "glyph": "#", "weight": 2.0,
+     "sockets": {"n": "room", "e": "room", "s": "room", "w": "room"}},
+    {"id": "room_side", "rotations": 4, "glyphs": ["#", "#", "#", "#"], "weight": 2.0,
+     "sockets": {"n": "wall", "e": "room", "s": "room", "w": "room"}},
+    {"id": "room_corner", "rotations": 4, "glyphs": ["#", "#", "#", "#"], "weight": 2.0,
+     "sockets": {"n": "wall", "e": "room", "s": "room", "w": "wall"}},
+    {"id": "room_door", "rotations": 4, "glyphs": ["D", "D", "D", "D"], "weight": 2.5,
+     "sockets": {"n": "hall", "e": "room", "s": "room", "w": "room"}}
+  ]
+}

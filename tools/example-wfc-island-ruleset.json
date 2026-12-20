@@ -1,0 +1,21 @@
+{
+  "name": "island",
+  "edge_socket": "deep",
+  "pins": [{"x": "center", "y": "center", "module": "forest"}],
+  "socket_pairs": [
+    ["deep", "deep"], ["deep", "shallow"], ["shallow", "shallow"], ["shallow", "sand"],
+    ["sand", "sand"], ["sand", "grass"], ["grass", "grass"], ["grass", "forest"], ["forest", "forest"]
+  ],
+  "modules": [
+    {"id": "deep_water", "glyph": "~", "weight": 0.5,
+     "sockets": {"n": "deep", "e": "deep", "s": "deep", "w": "deep"}},
+    {"id": "shallow_water", "glyph": "-", "weight": 0.5,
+     "sockets": {"n": "shallow", "e": "shallow", "s": "shallow", "w": "shallow"}},
+    {"id": "beach", "glyph": ".", "weight": 1.0,
+     "sockets": {"n": "sand", "e": "sand", "s": "sand", "w": "sand"}},
+    {"id": "meadow", "glyph": ",", "weight": 3.0,
+     "sockets": {"n": "grass", "e": "grass", "s": "grass", "w": "grass"}},
+    {"id": "forest", "glyph": "T", "weight": 3.0,
+     "sockets": {"n": "forest", "e": "forest", "s": "forest", "w": "forest"}}
+  ]
+}

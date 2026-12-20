@@ -1,0 +1,46 @@
+{
+  "world": {
+    "dimension": "2d-top-down",
+    "model": "chunked",
+    "master_seed": 1234567890,
+    "chunk_size": 32,
+    "load_radius_chunks": 2,
+    "view_distance": 48,
+    "persistence": "delta"
+  },
+  "noises": {
+    "altitude": {
+      "salt": "altitude", "frequency": 0.005, "octaves": 5,
+      "measured_range": [-0.62, 0.64],
+      "thresholds": {"sea_level": -0.05, "beach_top": 0.02}
+    },
+    "temperature": {"salt": "temperature", "frequency": 0.002, "octaves": 2, "measured_range": [-0.71, 0.7]},
+    "moisture": {"salt": "moisture", "frequency": 0.002, "octaves": 2, "measured_range": [-0.69, 0.72]},
+    "caves": {
+      "salt": "caves", "frequency": 0.03, "octaves": 3,
+      "measured_range": [-0.65, 0.66],
+      "thresholds": {"band_half_width": 0.06}
+    }
+  },
+  "tile_weights": {
+    "desert": {"sand": 0.95, "stone": 0.05},
+    "plains": {"grass": 0.9, "flowers": 0.06, "dirt": 0.04}
+  },
+  "object_chances": {
+    "desert": {"cactus": 0.01, "rock": 0.008},
+    "plains": {"tree": 0.02}
+  },
+  "biome_table": {
+    "temperature_steps": ["cold", "mild", "hot"],
+    "moisture_steps": ["dry", "medium", "wet"],
+    "rows": [
+      ["tundra", "taiga", "taiga"],
+      ["steppe", "plains", "forest"],
+      ["desert", "savanna", "rainforest"]
+    ]
+  },
+  "sites": {
+    "town": {"sector_size": 512, "margin": 96, "min_spacing": 180}
+  },
+  "population_order": ["carve", "structures", "decorations", "resources"]
+}
