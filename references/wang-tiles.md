@@ -19,7 +19,7 @@ Before writing game code, inspect the user's project and report:
 ### Art Acquisition Options (Cheapest First)
 1. **Ready-made 32 px 4×4 grass atlas / demo:** Use an existing project sheet, `https://www.spritecook.ai/blog/wang-tiles-explained/wang-grass-tiles-32px.png` (if online/approved), or synthesize a test meadow via `python scripts/wang_tiles.py cut --demo`.
 2. **Cut 16 tiles from one seamless terrain texture:** Run `python scripts/wang_tiles.py cut <texture.png> --tile-size 32 --preview-map 20x20 --json`. Auto-selects the plainest edge strips and stitches middles with Efros & Freeman minimum-error boundary cuts.
-3. **Generate a seamless top-down base texture first:** Generate via `generate2dmedia` / `generate2dsprite` (or SpriteCook MCP if available in session), snap/quantize with the pixel snapper from game-engineering-toolkit if needed, then cut the 4×4 atlas with `scripts/wang_tiles.py cut`.
+3. **Generate a seamless top-down base texture first:** Generate via `generate2dmedia` / `generate2dsprite` (or SpriteCook MCP if available in session), snap/quantize with the pixel snapper from game-asset-engineering-toolkit if needed, then cut the 4×4 atlas with `scripts/wang_tiles.py cut`.
 
 ---
 
