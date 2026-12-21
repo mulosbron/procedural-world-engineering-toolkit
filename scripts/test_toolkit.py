@@ -285,6 +285,37 @@ class WorldScience(unittest.TestCase):
         self.assertGreaterEqual(len(report["issues"]), 8)
 
 
+HAS_TILE_TOOLS = all(importlib.util.find_spec(m) for m in ("numpy", "PIL", "scipy"))
+
+
+@unittest.skipUnless(HAS_TILE_TOOLS, "numpy, Pillow and scipy are needed")
+class TileAndLevelTools(unittest.TestCase):
+    def run_in(self, folder: str, *args: str) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, "-B", "-X", "utf8", str(SCRIPTS / args[0]), *args[1:]], cwd=folder,
+                              capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+    def test_wang_selftest(self):
+        result = run("wang_tiles.py", "verify", "--selftest", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_shadowcasting_verify(self):
+        result = run("shadowcasting.py", "verify", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_water_verify(self):
+        result = run("water_shorelines.py", "verify", "--json")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_level_demo_writes_into_working_folder(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_in(folder, "level_pipeline.py", "demo")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((Path(folder) / "out" / "levels" / "dungeon_ruins_01.json").is_file())
+            result = self.run_in(folder, "micro_engine.py", "build")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((Path(folder) / "out" / "levels" / "forge_micro_studio.html").is_file())
+
+
 @unittest.skipUnless(HAS_IMAGING, "numpy or matplotlib is not installed")
 class Planet(unittest.TestCase):
     def test_water_share_is_weighted_by_area(self):

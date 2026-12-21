@@ -10,6 +10,11 @@ This toolkit contains no code, art or text copied from the projects below. They 
 | [OpenPixel-RPG](https://github.com/tensor2023/OpenPixel-RPG) | tensor2023 | None for the repository as a whole | Listed as a project to study |
 | [FastNoiseLite](https://github.com/Auburn/FastNoiseLite) | Auburn | MIT | Noise reference |
 | [FastNoise2](https://github.com/Auburn/FastNoise2) | Auburn | MIT | Noise reference |
+| [MarkovJunior](https://github.com/mxgmn/MarkovJunior) | Maxim Gumin | MIT | Rewrite-rule reference; clone it to run |
+| [LDtk](https://github.com/deepnight/ldtk) | Sébastien Bénard (deepnight) | MIT | Level editor reference |
+| [godot_voxel](https://github.com/Zylann/godot_voxel) | Zylann | MIT | Godot voxel terrain reference |
+| [Terrain3D](https://github.com/TokisanGames/Terrain3D) | Tokisan Games | MIT | Godot heightmap terrain reference |
+| [Wang tiles explained](https://www.spritecook.ai/blog/wang-tiles-explained) | SpriteCook | Not found | Linked example atlas; the Wang script was written separately |
 | [Wave Function Collapse explained](https://www.spritecook.ai/blog/wave-function-collapse-explained) | SpriteCook | Not found | Linked village example; the solver and rulesets here were written separately |
 
 ## Videos behind the world science and map references

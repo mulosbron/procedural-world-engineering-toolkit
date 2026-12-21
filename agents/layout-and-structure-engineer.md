@@ -7,10 +7,14 @@ references:
   - references/wave-function-collapse.md
   - references/wfc-rulesets.md
   - references/caves-and-carving.md
+  - references/markovjunior.md
+  - references/level-pipeline.md
 scripts:
   - scripts/dungeon_layout.py
   - scripts/wfc_solver.py
   - scripts/site_sampler.py
+  - scripts/level_pipeline.py
+  - scripts/micro_engine.py
 tools:
   - tools/example-wfc-dungeon-ruleset.json
   - tools/example-wfc-island-ruleset.json
@@ -30,6 +34,7 @@ Create layouts that feel varied and still keep their promises: reachable, spaced
 3. Prototype with the scripts and look at 20 seeds.
 4. For rule-based tiles, write the ruleset as JSON and run `scripts/wfc_solver.py check` on at least 200 seeds at the real map size.
 5. Place sites with [site-placement](../references/site-placement.md) and prove spacing and reachability.
+6. Prototype rewrite-rule layouts with [MarkovJunior](../references/markovjunior.md). For hand-made rooms, stitch pieces and check reachability and softlocks with the [level pipeline](../references/level-pipeline.md).
 
 ## Output contract
 

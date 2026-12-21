@@ -34,11 +34,15 @@ procedural-world-engineering-toolkit/
 │   ├── coastlines-and-relief.md
 │   ├── fastnoise-lite.md
 │   ├── fastnoise2.md
+│   ├── godot-voxel.md
 │   ├── implementation-references.md
 │   ├── infinite-worlds.md
 │   ├── layout-algorithms.md
+│   ├── ldtk.md
+│   ├── level-pipeline.md
 │   ├── map-planning.md
 │   ├── map-styles.md
+│   ├── markovjunior.md
 │   ├── mountain-cultures.md
 │   ├── noise-foundations.md
 │   ├── ocean-currents.md
@@ -49,9 +53,21 @@ procedural-world-engineering-toolkit/
 │   ├── scatter-and-population.md
 │   ├── settlements-and-ports.md
 │   ├── shader-world-map.md
+│   ├── shadowcasting-custom-engine.md
+│   ├── shadowcasting-godot4.md
+│   ├── shadowcasting-unity.md
+│   ├── shadowcasting.md
 │   ├── site-placement.md
 │   ├── terrain-generation.md
+│   ├── terrain3d.md
 │   ├── tuning-and-verification.md
+│   ├── wang-tiles-art.md
+│   ├── wang-tiles-engines.md
+│   ├── wang-tiles.md
+│   ├── water-shorelines-custom-engine.md
+│   ├── water-shorelines-godot4.md
+│   ├── water-shorelines-unity.md
+│   ├── water-shorelines.md
 │   ├── wave-function-collapse.md
 │   ├── wfc-rulesets.md
 │   ├── winds-and-pressure.md
@@ -62,9 +78,11 @@ procedural-world-engineering-toolkit/
 │   ├── biome_predictor.py
 │   ├── circulation_diagram.py
 │   ├── dungeon_layout.py
+│   ├── level_pipeline.py
 │   ├── map_grid.py
 │   ├── map_realism_audit.py
 │   ├── map_scale.py
+│   ├── micro_engine.py
 │   ├── mountain_settlement.py
 │   ├── noise_probe.py
 │   ├── planet_generator.py
@@ -72,10 +90,13 @@ procedural-world-engineering-toolkit/
 │   ├── plate_graph_check.py
 │   ├── relief_prototype.py
 │   ├── settlement_scorer.py
+│   ├── shadowcasting.py
 │   ├── site_sampler.py
 │   ├── tectonic_roller.py
 │   ├── test_toolkit.py
 │   ├── validate_toolkit.py
+│   ├── wang_tiles.py
+│   ├── water_shorelines.py
 │   ├── wfc_solver.py
 │   ├── world_climate.py
 │   └── worldgen_config_check.py
@@ -94,7 +115,10 @@ procedural-world-engineering-toolkit/
     ├── map-brief-template.md
     ├── mountain-settlement-template.md
     ├── relief-layer-checklist.md
+    ├── shadowcasting-shadowcast.gd
     ├── third-party-notices.md
+    ├── water-shorelines-shore_distance.gd
+    ├── water-shorelines-water_shoreline.gdshader
     ├── world-architecture-template.md
     ├── world-finding.schema.json
     └── world-report-template.md
@@ -139,11 +163,15 @@ There are no nested subdirectories inside `agents/`, `references/`, `scripts/` o
 - [fastnoise-lite](references/fastnoise-lite.md): Settings and use of FastNoise Lite
 - [fastnoise2](references/fastnoise2.md): Settings and use of FastNoise2
 - [terrain-generation](references/terrain-generation.md): 2D, voxel and mesh terrain
+- [godot-voxel](references/godot-voxel.md): Voxel terrain, meshers, generator graphs and streams in Godot 4
+- [terrain3d](references/terrain3d.md): Clipmap heightmap terrain, texturing and instancing in Godot 4
 - [biome-systems](references/biome-systems.md): Tables, Voronoi cells, climate space, automata
 - [caves-and-carving](references/caves-and-carving.md): Bands, voxel caves, separate spaces, resources
 - [scatter-and-population](references/scatter-and-population.md): Tiles, objects, rules, creature zones
 - [site-placement](references/site-placement.md): Spacing, required structures, room stitching
 - [layout-algorithms](references/layout-algorithms.md): Walks, separated rooms, automata
+- [markovjunior](references/markovjunior.md): Rewrite-rule programs for dungeons, mazes and voxel buildings
+- [level-pipeline](references/level-pipeline.md): Hand-made room pieces, reachability checks and playtest heatmaps
 - [wave-function-collapse](references/wave-function-collapse.md): Solver, determinism, limits, two passes
 - [wfc-rulesets](references/wfc-rulesets.md): File format, patterns, weights, tests
 - [tuning-and-verification](references/tuning-and-verification.md): Promises, distributions, symptoms
@@ -152,6 +180,10 @@ There are no nested subdirectories inside `agents/`, `references/`, `scripts/` o
 ### Presentation
 
 - [autotiling](references/autotiling.md): Tile methods, dual grid, Godot terrain sets
+- [wang-tiles](references/wang-tiles.md): Edge-matched 16-tile sets against repetition inside one terrain ([art](references/wang-tiles-art.md), [engines](references/wang-tiles-engines.md))
+- [ldtk](references/ldtk.md): LDtk levels, auto-layer rules, entities and JSON export
+- [water-shorelines](references/water-shorelines.md): Distance-field coasts with depth bands and foam ([Godot 4](references/water-shorelines-godot4.md), [Unity](references/water-shorelines-unity.md), [custom engines](references/water-shorelines-custom-engine.md))
+- [shadowcasting](references/shadowcasting.md): Torchlight, fog of war and line of sight on grids ([Godot 4](references/shadowcasting-godot4.md), [Unity](references/shadowcasting-unity.md), [custom engines](references/shadowcasting-custom-engine.md))
 - [world-map-and-reveal](references/world-map-and-reveal.md): In-game map, reveal, depth, water
 - [shader-world-map](references/shader-world-map.md): World map on the GPU
 
@@ -186,6 +218,9 @@ python scripts/plate_graph_check.py --input tools/example-plate-graph.json
 python scripts/world_climate.py koppen --lat 22 --current cold --wind offshore
 python scripts/map_scale.py --width 40 --height 30 --miles-per-unit 10
 python scripts/map_realism_audit.py tools/example-map-spec.json
+python scripts/wang_tiles.py verify --selftest --json
+python scripts/shadowcasting.py verify --json
+python scripts/water_shorelines.py verify --json
 python scripts/test_toolkit.py
 ```
 
@@ -210,6 +245,11 @@ python scripts/test_toolkit.py
 | `atlas_palette.py` | Krita and GIMP palette with reference card | `matplotlib` |
 | `settlement_scorer.py` | Compares city and port sites | None |
 | `mountain_settlement.py` | Draft of a mountain settlement | None |
+| `wang_tiles.py` | Cuts, places and verifies 16-tile edge Wang sets, prints engine code | `numpy`, `Pillow` |
+| `water_shorelines.py` | Bakes and renders shoreline distance fields, verifies them, exports engine code | `numpy`, `Pillow`, optional `scipy` |
+| `shadowcasting.py` | Eight-octant field of view for torchlight, fog of war and enemy sight | `numpy`, `Pillow`, `scipy` |
+| `level_pipeline.py` | Room pieces: scaffold, validate reachability and softlocks, assemble by rules, playtest heatmaps | `Pillow` |
+| `micro_engine.py` | Builds a one-file HTML level studio and engine for 2D levels | None |
 | `validate_toolkit.py` | Checks the layout, links and headings of this toolkit | None |
 | `test_toolkit.py` | Offline tests of the toolkit | Image tests need the packages above |
 
@@ -234,12 +274,16 @@ python scripts/test_toolkit.py
 | [example-map-spec.json](tools/example-map-spec.json) | Map with deliberate mistakes for the audit |
 | [biome-catalog.json](tools/biome-catalog.json) | Ranges for 16 biomes |
 | [hypsometric-palette.json](tools/hypsometric-palette.json) | Colours for height and depth |
+| [water-shorelines-shore_distance.gd](tools/water-shorelines-shore_distance.gd) | Godot 4 shoreline distance baker |
+| [water-shorelines-water_shoreline.gdshader](tools/water-shorelines-water_shoreline.gdshader) | Godot 4 shoreline water shader |
+| [shadowcasting-shadowcast.gd](tools/shadowcasting-shadowcast.gd) | Godot 4 shadowcasting script |
 | [third-party-notices.md](tools/third-party-notices.md) | Sources, licences and credits |
 
 ## Requirements
 
 - Python 3.10 or newer. Most scripts need nothing else.
 - Image scripts need `pip install numpy matplotlib`.
+- Tile, shoreline, shadowcasting and level scripts need `pip install numpy pillow scipy`.
 - A game engine only if you build a generator for one. Examples use Godot 4, and the methods apply to any engine.
 
 ## Limitations

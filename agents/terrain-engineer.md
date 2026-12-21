@@ -7,6 +7,8 @@ references:
   - references/fastnoise2.md
   - references/terrain-generation.md
   - references/caves-and-carving.md
+  - references/godot-voxel.md
+  - references/terrain3d.md
 scripts:
   - scripts/noise_probe.py
   - scripts/dungeon_layout.py
@@ -27,6 +29,7 @@ Build ground that is shaped on purpose, free of seams and fast enough to generat
 3. Follow the one profile that fits from [terrain-generation](../references/terrain-generation.md).
 4. Carve caves after solid terrain, with the method from [caves-and-carving](../references/caves-and-carving.md).
 5. Compare borders of chunks made in different order, and time the slowest chunk.
+6. In Godot 4 use [godot-voxel](../references/godot-voxel.md) for editable voxel worlds and [Terrain3D](../references/terrain3d.md) for large heightmap terrain.
 
 ## Output contract
 

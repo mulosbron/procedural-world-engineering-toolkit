@@ -16,6 +16,10 @@ metadata:
     - infinite world
     - autotiling
     - cave generation
+    - wang tiles
+    - fog of war
+    - shoreline
+    - level pieces
     - fantasy map
     - plate tectonics
     - climate zones
@@ -154,6 +158,11 @@ Run them from the toolkit folder with Python 3.10 or newer. Add `--help` for all
 | `scripts/relief_prototype.py` | Continent draft with relief, shelf and rivers | `numpy`, `matplotlib` |
 | `scripts/atlas_palette.py` | Krita and GIMP palette with reference card | `matplotlib` |
 | `scripts/settlement_scorer.py` | Compares city and port sites | None |
+| `scripts/wang_tiles.py` | Cuts, places and verifies 16-tile edge Wang sets, prints engine code | `numpy`, `Pillow` |
+| `scripts/water_shorelines.py` | Bakes and renders shoreline distance fields, verifies them, exports engine code | `numpy`, `Pillow`, optional `scipy` |
+| `scripts/shadowcasting.py` | Eight-octant field of view for torchlight, fog of war and enemy sight | `numpy`, `Pillow`, `scipy` |
+| `scripts/level_pipeline.py` | Room pieces: scaffold, validate reachability and softlocks, assemble by rules, playtest heatmaps | `Pillow` |
+| `scripts/micro_engine.py` | Builds a one-file HTML level studio and engine for 2D levels | None |
 | `scripts/mountain_settlement.py` | Draft of a mountain settlement | None |
 | `scripts/validate_toolkit.py` | Checks the layout, links and headings of this toolkit | None |
 | `scripts/test_toolkit.py` | Offline tests of the toolkit | Image tests need the packages above |
@@ -168,11 +177,15 @@ Run them from the toolkit folder with Python 3.10 or newer. Add `--help` for all
 - [fastnoise-lite](references/fastnoise-lite.md): Settings and use of FastNoise Lite
 - [fastnoise2](references/fastnoise2.md): Settings and use of FastNoise2
 - [terrain-generation](references/terrain-generation.md): 2D, voxel and mesh terrain
+- [godot-voxel](references/godot-voxel.md): Voxel terrain, meshers, generator graphs and streams in Godot 4
+- [terrain3d](references/terrain3d.md): Clipmap heightmap terrain, texturing and instancing in Godot 4
 - [biome-systems](references/biome-systems.md): Tables, Voronoi cells, climate space, automata
 - [caves-and-carving](references/caves-and-carving.md): Bands, voxel caves, separate spaces, resources
 - [scatter-and-population](references/scatter-and-population.md): Tiles, objects, rules, creature zones
 - [site-placement](references/site-placement.md): Spacing, required structures, room stitching
 - [layout-algorithms](references/layout-algorithms.md): Walks, separated rooms, automata
+- [markovjunior](references/markovjunior.md): Rewrite-rule programs for dungeons, mazes and voxel buildings
+- [level-pipeline](references/level-pipeline.md): Hand-made room pieces, reachability checks and playtest heatmaps
 - [wave-function-collapse](references/wave-function-collapse.md): Solver, determinism, limits, two passes
 - [wfc-rulesets](references/wfc-rulesets.md): File format, patterns, weights, tests
 - [tuning-and-verification](references/tuning-and-verification.md): Promises, distributions, symptoms
@@ -181,6 +194,10 @@ Run them from the toolkit folder with Python 3.10 or newer. Add `--help` for all
 ### Presentation
 
 - [autotiling](references/autotiling.md): Tile methods, dual grid, Godot terrain sets
+- [wang-tiles](references/wang-tiles.md): Edge-matched 16-tile sets against repetition inside one terrain, with [art](references/wang-tiles-art.md) and [engine](references/wang-tiles-engines.md) notes
+- [ldtk](references/ldtk.md): LDtk levels, auto-layer rules, entities and JSON export
+- [water-shorelines](references/water-shorelines.md): Distance-field coasts with depth bands and foam, for [Godot 4](references/water-shorelines-godot4.md), [Unity](references/water-shorelines-unity.md) and [custom engines](references/water-shorelines-custom-engine.md)
+- [shadowcasting](references/shadowcasting.md): Torchlight, fog of war and line of sight on grids, for [Godot 4](references/shadowcasting-godot4.md), [Unity](references/shadowcasting-unity.md) and [custom engines](references/shadowcasting-custom-engine.md)
 - [world-map-and-reveal](references/world-map-and-reveal.md): In-game map, reveal, depth, water
 - [shader-world-map](references/shader-world-map.md): World map on the GPU
 
@@ -222,4 +239,6 @@ Run them from the toolkit folder with Python 3.10 or newer. Add `--help` for all
 - [example-map-spec.json](tools/example-map-spec.json): Map with deliberate mistakes for the audit
 - [biome-catalog.json](tools/biome-catalog.json): Ranges for 16 biomes
 - [hypsometric-palette.json](tools/hypsometric-palette.json): Colours for height and depth
+- [water-shorelines-shore_distance.gd](tools/water-shorelines-shore_distance.gd), [water-shorelines-water_shoreline.gdshader](tools/water-shorelines-water_shoreline.gdshader): Godot 4 shoreline baker and shader
+- [shadowcasting-shadowcast.gd](tools/shadowcasting-shadowcast.gd): Godot 4 shadowcasting script
 - [third-party-notices.md](tools/third-party-notices.md): Sources, licences and credits
