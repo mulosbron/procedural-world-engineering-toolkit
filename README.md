@@ -1,134 +1,38 @@
 # Procedural World Engineering Toolkit
 
-A skill for AI coding agents that helps to create worlds: generators for games, and the geography and maps behind a game, campaign or story. It covers noise, terrain, biomes, caves, dungeons and towns as well as plates, rivers, climate and cartography.
+Helps you build worlds: generators for games, and believable geography for a game, campaign or story.
 
-## Two modes
+It covers noise, terrain, biomes, caves, dungeons, towns, tiles and levels, as well as plates, rivers, climate and map drawing. Scripts test a generator across many seeds and find contradictions in a map.
 
-- **Mode A, design and build:** one lead agent plans, writes or fixes a generator, planet or map with you.
-- **Mode B, audit:** scripts collect facts, specialists review generator or map in parallel, and one agent writes a single report.
+## Try asking
 
-## Repository structure
+- "Plan an endless top-down world for my Godot game. Players should find a town every few minutes."
+- "My chunks have visible seams. Find out why and fix it."
+- "Write a dungeon generator where every room can be reached and the boss is far from the entrance."
+- "Design a wave function collapse ruleset for a space station and test it on 200 seeds."
+- "Create a planet with a breaking supercontinent and explain its mountains."
+- "Where are the deserts on this map if the planet spins the other way?"
+- "Check this fantasy map for rivers, climates and cities that make no sense."
+- "Audit our world generator before release and tell me what to fix first."
 
-```text
-procedural-world-engineering-toolkit/
-├── README.md
-├── SKILL.md
-├── agents/
-│   ├── biome-and-population-engineer.md
-│   ├── cartographer.md
-│   ├── climate-specialist.md
-│   ├── generation-test-engineer.md
-│   ├── layout-and-structure-engineer.md
-│   ├── planetary-geologist.md
-│   ├── settlement-and-culture-designer.md
-│   ├── terrain-engineer.md
-│   ├── tile-and-map-presenter.md
-│   ├── world-report-synthesizer.md
-│   └── world-systems-architect.md
-├── references/
-│   ├── autotiling.md
-│   ├── biome-ecology.md
-│   ├── biome-systems.md
-│   ├── caves-and-carving.md
-│   ├── climate-zones.md
-│   ├── coastlines-and-relief.md
-│   ├── fastnoise-lite.md
-│   ├── fastnoise2.md
-│   ├── godot-voxel.md
-│   ├── implementation-references.md
-│   ├── infinite-worlds.md
-│   ├── layout-algorithms.md
-│   ├── ldtk.md
-│   ├── level-pipeline.md
-│   ├── map-planning.md
-│   ├── map-styles.md
-│   ├── markovjunior.md
-│   ├── mountain-cultures.md
-│   ├── noise-foundations.md
-│   ├── ocean-currents.md
-│   ├── plate-tectonics.md
-│   ├── procedural-planets.md
-│   ├── relief-painting.md
-│   ├── rivers-and-lakes.md
-│   ├── scatter-and-population.md
-│   ├── settlements-and-ports.md
-│   ├── shader-world-map.md
-│   ├── shadowcasting-custom-engine.md
-│   ├── shadowcasting-godot4.md
-│   ├── shadowcasting-unity.md
-│   ├── shadowcasting.md
-│   ├── site-placement.md
-│   ├── terrain-generation.md
-│   ├── terrain3d.md
-│   ├── tuning-and-verification.md
-│   ├── wang-tiles-art.md
-│   ├── wang-tiles-engines.md
-│   ├── wang-tiles.md
-│   ├── water-shorelines-custom-engine.md
-│   ├── water-shorelines-godot4.md
-│   ├── water-shorelines-unity.md
-│   ├── water-shorelines.md
-│   ├── wave-function-collapse.md
-│   ├── wfc-rulesets.md
-│   ├── winds-and-pressure.md
-│   ├── world-architecture.md
-│   └── world-map-and-reveal.md
-├── scripts/
-│   ├── atlas_palette.py
-│   ├── biome_predictor.py
-│   ├── circulation_diagram.py
-│   ├── dungeon_layout.py
-│   ├── level_pipeline.py
-│   ├── map_grid.py
-│   ├── map_realism_audit.py
-│   ├── map_scale.py
-│   ├── micro_engine.py
-│   ├── mountain_settlement.py
-│   ├── noise_probe.py
-│   ├── planet_generator.py
-│   ├── plate_boundary.py
-│   ├── plate_graph_check.py
-│   ├── relief_prototype.py
-│   ├── settlement_scorer.py
-│   ├── shadowcasting.py
-│   ├── site_sampler.py
-│   ├── tectonic_roller.py
-│   ├── test_toolkit.py
-│   ├── validate_toolkit.py
-│   ├── wang_tiles.py
-│   ├── water_shorelines.py
-│   ├── wfc_solver.py
-│   ├── world_climate.py
-│   └── worldgen_config_check.py
-└── tools/
-    ├── biome-catalog.json
-    ├── example-map-spec.json
-    ├── example-planet.json
-    ├── example-plate-graph.json
-    ├── example-river-network.json
-    ├── example-wfc-dungeon-ruleset.json
-    ├── example-wfc-island-ruleset.json
-    ├── example-worldgen-config.json
-    ├── generation-plan-template.md
-    ├── geology-brief-template.md
-    ├── hypsometric-palette.json
-    ├── map-brief-template.md
-    ├── mountain-settlement-template.md
-    ├── relief-layer-checklist.md
-    ├── shadowcasting-shadowcast.gd
-    ├── third-party-notices.md
-    ├── water-shorelines-shore_distance.gd
-    ├── water-shorelines-water_shoreline.gdshader
-    ├── world-architecture-template.md
-    ├── world-finding.schema.json
-    └── world-report-template.md
+## Install
+
+```bash
+git clone https://github.com/mulosbron/procedural-world-engineering-toolkit ~/.claude/skills/procedural-world-engineering-toolkit
 ```
 
-There are no nested subdirectories inside `agents/`, `references/`, `scripts/` or `tools/`.
+This is the Claude Code skills folder. For another agent that reads `SKILL.md`, clone into its skills folder instead. Then describe your task in plain language: [SKILL.md](SKILL.md) picks the mode and the agents.
 
-## Agent map
+## Modes
 
-| Agent | Area |
+| Mode | Use it when | You get |
+|---|---|---|
+| **A: Design and build** | You are making or fixing a generator, planet or map | One lead agent plans, writes and tests it with you |
+| **B: Audit** | You have a generator or map to check | Facts from scripts, parallel specialist reviews and one report |
+
+## Agents
+
+| Agent | Use it for |
 |---|---|
 | [world-systems-architect](agents/world-systems-architect.md) | Plan a world generator: view, world model, seeds, saves, order, phases |
 | [terrain-engineer](agents/terrain-engineer.md) | Noise setup, height maps, voxels, heightfields, caves, noise libraries |
@@ -142,18 +46,19 @@ There are no nested subdirectories inside `agents/`, `references/`, `scripts/` o
 | [generation-test-engineer](agents/generation-test-engineer.md) | Tests across many seeds, distributions, determinism, speed |
 | [world-report-synthesizer](agents/world-report-synthesizer.md) | Checks findings and writes the final report |
 
-## Example prompts
+## What's inside
 
-- "Plan an endless top-down world for my Godot game. Players should find a town every few minutes."
-- "My chunks have visible seams. Find out why and fix it."
-- "Write a dungeon generator where every room can be reached and the boss is far from the entrance."
-- "Design a wave function collapse ruleset for a space station and test it on 200 seeds."
-- "Create a planet with a breaking supercontinent and explain its mountains."
-- "Where are the deserts on this map if the planet spins the other way?"
-- "Check this fantasy map for rivers, climates and cities that make no sense."
-- "Audit our world generator before release and tell me what to fix first."
+| Folder | Contents |
+|---|---|
+| `agents/` | Eleven specialist prompts |
+| `references/` | Guides for generators, presentation, world science, maps and people |
+| `scripts/` | Noise probes, layout and tile solvers, planet, climate and map checks |
+| `tools/` | Planning templates, example rulesets and maps, biome data, Godot scripts and a shader |
 
 ## References
+
+<details>
+<summary>All guides by topic</summary>
 
 ### Generators
 
@@ -206,9 +111,42 @@ There are no nested subdirectories inside `agents/`, `references/`, `scripts/` o
 - [settlements-and-ports](references/settlements-and-ports.md): Reasons, harbours, roads, names
 - [mountain-cultures](references/mountain-cultures.md): Passes, towns, culture beyond landscape
 
+</details>
+
+## Templates and data
+
+<details>
+<summary>All templates and example files</summary>
+
+| File | Purpose |
+|---|---|
+| [world-architecture-template.md](tools/world-architecture-template.md) | Decisions and parameters of a generator |
+| [generation-plan-template.md](tools/generation-plan-template.md) | Pipeline, phases and tests |
+| [map-brief-template.md](tools/map-brief-template.md) | Plan for a map |
+| [geology-brief-template.md](tools/geology-brief-template.md) | Plan for a planet or continent |
+| [mountain-settlement-template.md](tools/mountain-settlement-template.md) | Profile of a mountain settlement |
+| [relief-layer-checklist.md](tools/relief-layer-checklist.md) | Layers for relief painting |
+| [world-report-template.md](tools/world-report-template.md) | Form of the audit report |
+| [world-finding.schema.json](tools/world-finding.schema.json) | JSON form of specialist findings |
+| [example-worldgen-config.json](tools/example-worldgen-config.json) | Generator parameters for the config check |
+| [example-wfc-dungeon-ruleset.json](tools/example-wfc-dungeon-ruleset.json) | Halls and rooms with doors |
+| [example-wfc-island-ruleset.json](tools/example-wfc-island-ruleset.json) | Island built from height steps |
+| [example-plate-graph.json](tools/example-plate-graph.json) | Plate borders as a graph |
+| [example-planet.json](tools/example-planet.json) | Planet for the climate checks |
+| [example-river-network.json](tools/example-river-network.json) | Rivers with one magical exception |
+| [example-map-spec.json](tools/example-map-spec.json) | Map with deliberate mistakes for the audit |
+| [biome-catalog.json](tools/biome-catalog.json) | Ranges for 16 biomes |
+| [hypsometric-palette.json](tools/hypsometric-palette.json) | Colours for height and depth |
+| [water-shorelines-shore_distance.gd](tools/water-shorelines-shore_distance.gd) | Godot 4 shoreline distance baker |
+| [water-shorelines-water_shoreline.gdshader](tools/water-shorelines-water_shoreline.gdshader) | Godot 4 shoreline water shader |
+| [shadowcasting-shadowcast.gd](tools/shadowcasting-shadowcast.gd) | Godot 4 shadowcasting script |
+| [third-party-notices.md](tools/third-party-notices.md) | Sources, licences and credits |
+
+</details>
+
 ## Scripts
 
-```powershell
+```bash
 python scripts/noise_probe.py sample --octaves 5 --thresholds=-0.05,0.02
 python scripts/dungeon_layout.py rooms --seed 4
 python scripts/wfc_solver.py solve tools/example-wfc-island-ruleset.json --width 34 --height 14 --seed 3
@@ -223,6 +161,9 @@ python scripts/shadowcasting.py verify --json
 python scripts/water_shorelines.py verify --json
 python scripts/test_toolkit.py
 ```
+
+<details>
+<summary>All scripts</summary>
 
 | Script | Purpose | Extra needs |
 |---|---|---|
@@ -253,31 +194,7 @@ python scripts/test_toolkit.py
 | `validate_toolkit.py` | Checks the layout, links and headings of this toolkit | None |
 | `test_toolkit.py` | Offline tests of the toolkit | Image tests need the packages above |
 
-## Tools
-
-| File | Purpose |
-|---|---|
-| [world-architecture-template.md](tools/world-architecture-template.md) | Decisions and parameters of a generator |
-| [generation-plan-template.md](tools/generation-plan-template.md) | Pipeline, phases and tests |
-| [map-brief-template.md](tools/map-brief-template.md) | Plan for a map |
-| [geology-brief-template.md](tools/geology-brief-template.md) | Plan for a planet or continent |
-| [mountain-settlement-template.md](tools/mountain-settlement-template.md) | Profile of a mountain settlement |
-| [relief-layer-checklist.md](tools/relief-layer-checklist.md) | Layers for relief painting |
-| [world-report-template.md](tools/world-report-template.md) | Form of the audit report |
-| [world-finding.schema.json](tools/world-finding.schema.json) | JSON form of specialist findings |
-| [example-worldgen-config.json](tools/example-worldgen-config.json) | Generator parameters for the config check |
-| [example-wfc-dungeon-ruleset.json](tools/example-wfc-dungeon-ruleset.json) | Halls and rooms with doors |
-| [example-wfc-island-ruleset.json](tools/example-wfc-island-ruleset.json) | Island built from height steps |
-| [example-plate-graph.json](tools/example-plate-graph.json) | Plate borders as a graph |
-| [example-planet.json](tools/example-planet.json) | Planet for the climate checks |
-| [example-river-network.json](tools/example-river-network.json) | Rivers with one magical exception |
-| [example-map-spec.json](tools/example-map-spec.json) | Map with deliberate mistakes for the audit |
-| [biome-catalog.json](tools/biome-catalog.json) | Ranges for 16 biomes |
-| [hypsometric-palette.json](tools/hypsometric-palette.json) | Colours for height and depth |
-| [water-shorelines-shore_distance.gd](tools/water-shorelines-shore_distance.gd) | Godot 4 shoreline distance baker |
-| [water-shorelines-water_shoreline.gdshader](tools/water-shorelines-water_shoreline.gdshader) | Godot 4 shoreline water shader |
-| [shadowcasting-shadowcast.gd](tools/shadowcasting-shadowcast.gd) | Godot 4 shadowcasting script |
-| [third-party-notices.md](tools/third-party-notices.md) | Sources, licences and credits |
+</details>
 
 ## Requirements
 
@@ -286,7 +203,7 @@ python scripts/test_toolkit.py
 - Tile, shoreline, shadowcasting and level scripts need `pip install numpy pillow scipy`.
 - A game engine only if you build a generator for one. Examples use Godot 4, and the methods apply to any engine.
 
-## Limitations
+## Limits
 
 - GDScript, C#, C++, Rust and shader samples in the references show the method. They are not tested here against a particular engine version.
 - The layout scripts are prototypes. Port the idea and its tests, not the file, into a game.
@@ -294,6 +211,12 @@ python scripts/test_toolkit.py
 - The planet generator uses a simplified model of plate motion and forms no ocean trenches.
 - The realism score compares versions of one map. It says nothing about beauty or fun.
 
-## Credits and sources
+## Related toolkits
+
+- [game-experience-engineering-toolkit](https://github.com/mulosbron/game-experience-engineering-toolkit): game feel, visuals, animation, audio and performance
+- [game-asset-engineering-toolkit](https://github.com/mulosbron/game-asset-engineering-toolkit): pixel art, sprites and 3D game assets
+- [writing-and-editorial-toolkit](https://github.com/mulosbron/writing-and-editorial-toolkit): writing, editing and worldbuilding
+
+## Credits
 
 Generator methods draw on open projects by GDQuest, Majid Manzarpour, Pablo Gila-Herranz and Auburn. They are linked in [implementation-references.md](references/implementation-references.md), and no code is copied. The geography references were shaped by worldbuilding videos, among them the series by Artifexian. All sources and licences are listed in [third-party-notices.md](tools/third-party-notices.md).
