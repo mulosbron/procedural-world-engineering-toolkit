@@ -66,3 +66,11 @@ Later steps must not overwrite earlier ones. If a biome changes terrain height, 
 | Readable | World map, reveal, tuning | Map at two zoom levels, playtest notes |
 
 Write the result down with `tools/world-architecture-template.md`, then plan the work with `tools/generation-plan-template.md`.
+
+## Emergence, simulation abstraction, and spatial storytelling
+
+Three principles from *Rules of Play* (Salen & Zimmerman) keep generated worlds playable rather than merely complex:
+
+- **Emergence from coupled local rules:** Rich worlds arise when simple local systems (elevation, moisture, biome, settlement rules) are coupled and context-dependent. Because local rules do not guarantee global properties, always verify global invariants (reachability, resource balance, landmark spacing) across many seeds.
+- **Simulation fidelity vs. abstraction:** A game world is a procedural representation, not a physics textbook. Model physical realism where it creates readable player decisions (rain shadows shaping travel routes, rivers guiding trade), and abstract away details that add generation cost or visual noise without affecting play.
+- **Embedded vs. emergent spatial narrative:** Handcrafted landmarks, ruins, road networks, and map labels act as *embedded narrative descriptors*; the paths players discover, survive, and retell across a seed form *emergent narrative*. Reserve space for both.
