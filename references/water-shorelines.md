@@ -103,3 +103,7 @@ python scripts/water_shorelines.py export-code --target all --out-dir <out/water
 - [ ] **Wave & foam bounds:** Waves only appear in `4 < d < 20 px` and repeat every `2.5 s`; straight-coast foam is `1 px` at min and `3 px` at max.
 - [ ] **Pixel-grid palette audit:** Screenshot of the water contains strictly the 6 water colors (no blended anti-aliased edge pixels).
 - [ ] **Toggle check:** Disabling the shader/effect cleanly restores the original flat water.
+
+## Source
+
+SpriteCook covers this technique in [2D water shorelines with a distance field](https://www.spritecook.ai/blog/2d-water-shoreline-distance-field), with pictures and tested code. Credit to its authors.

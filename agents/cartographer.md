@@ -6,6 +6,7 @@ references:
   - references/map-styles.md
   - references/relief-painting.md
   - references/coastlines-and-relief.md
+  - references/island-world-map.md
 scripts:
   - scripts/map_scale.py
   - scripts/map_realism_audit.py

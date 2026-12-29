@@ -16,6 +16,9 @@ This toolkit contains no code, art or text copied from the projects below. They 
 | [Terrain3D](https://github.com/TokisanGames/Terrain3D) | Tokisan Games | MIT | Godot heightmap terrain reference |
 | [Wang tiles explained](https://www.spritecook.ai/blog/wang-tiles-explained) | SpriteCook | Not found | Linked example atlas; the Wang script was written separately |
 | [Wave Function Collapse explained](https://www.spritecook.ai/blog/wave-function-collapse-explained) | SpriteCook | Not found | Linked village example; the solver and rulesets here were written separately |
+| [Procedural island world map](https://www.spritecook.ai/blog/procedural-island-world-map-noise-biomes) | SpriteCook | Not found | Credited in [island-world-map](../references/island-world-map.md), which links the original |
+| [2D water shorelines with a distance field](https://www.spritecook.ai/blog/2d-water-shoreline-distance-field) | SpriteCook | Not found | Credited in [water-shorelines](../references/water-shorelines.md), which links the original |
+| [2D shadowcasting](https://www.spritecook.ai/blog/2d-shadowcasting-torchlight-fog-of-war) | SpriteCook | Not found | Credited in [shadowcasting](../references/shadowcasting.md), which links the original |
 
 ## Videos behind the world science and map references
 

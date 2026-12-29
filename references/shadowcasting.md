@@ -110,3 +110,7 @@ When integrating shadowcasting into a project, confirm all 9 properties pass:
 7. Enemy LOS across a blocking column returns `false`, and flips to `true` as soon as the doorway tile opens.
 8. Fog `explored` state grows monotonically and renders memory in gray-blue `(0.30, 0.32, 0.40)` and unseen cells in pure black.
 9. Disabling shadowcasting cleanly restores standard unoccluded radial falloff.
+
+## Source
+
+SpriteCook covers this technique in [2D shadowcasting for torchlight and fog of war](https://www.spritecook.ai/blog/2d-shadowcasting-torchlight-fog-of-war), with pictures and tested code. Credit to its authors.

@@ -71,6 +71,7 @@ This is the Claude Code skills folder. For another agent that reads `SKILL.md`, 
 - [godot-voxel](references/godot-voxel.md): Voxel terrain, meshers, generator graphs and streams in Godot 4
 - [terrain3d](references/terrain3d.md): Clipmap heightmap terrain, texturing and instancing in Godot 4
 - [biome-systems](references/biome-systems.md): Tables, Voronoi cells, climate space, automata
+- [island-world-map](references/island-world-map.md): Small island map from a height and a rain noise map, with biomes cut by share
 - [caves-and-carving](references/caves-and-carving.md): Bands, voxel caves, separate spaces, resources
 - [scatter-and-population](references/scatter-and-population.md): Tiles, objects, rules, creature zones
 - [site-placement](references/site-placement.md): Spacing, required structures, room stitching

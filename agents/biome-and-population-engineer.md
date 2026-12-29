@@ -5,6 +5,7 @@ references:
   - references/biome-systems.md
   - references/scatter-and-population.md
   - references/noise-foundations.md
+  - references/island-world-map.md
 scripts:
   - scripts/noise_probe.py
   - scripts/worldgen_config_check.py
