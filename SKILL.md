@@ -185,6 +185,7 @@ Run them from the toolkit folder with Python 3.10 or newer. Add `--help` for all
 - [scatter-and-population](references/scatter-and-population.md): Tiles, objects, rules, creature zones
 - [site-placement](references/site-placement.md): Spacing, required structures, room stitching
 - [layout-algorithms](references/layout-algorithms.md): Walks, separated rooms, automata
+- [edgar-godot](references/edgar-godot.md): Godot addon that builds dungeons from a room graph and handmade rooms, with a lock and key test
 - [markovjunior](references/markovjunior.md): Rewrite-rule programs for dungeons, mazes and voxel buildings
 - [level-pipeline](references/level-pipeline.md): Hand-made room pieces, reachability checks and playtest heatmaps
 - [wave-function-collapse](references/wave-function-collapse.md): Solver, determinism, limits, two passes

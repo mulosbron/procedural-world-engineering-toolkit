@@ -3,6 +3,7 @@ name: layout-and-structure-engineer-agent
 role: Dungeons, towns, site spacing and wave function collapse
 references:
   - references/layout-algorithms.md
+  - references/edgar-godot.md
   - references/site-placement.md
   - references/wave-function-collapse.md
   - references/wfc-rulesets.md
@@ -35,6 +36,7 @@ Create layouts that feel varied and still keep their promises: reachable, spaced
 4. For rule-based tiles, write the ruleset as JSON and run `scripts/wfc_solver.py check` on at least 200 seeds at the real map size.
 5. Place sites with [site-placement](../references/site-placement.md) and prove spacing and reachability.
 6. Prototype rewrite-rule layouts with [MarkovJunior](../references/markovjunior.md). For hand-made rooms, stitch pieces and check reachability and softlocks with the [level pipeline](../references/level-pipeline.md).
+7. In Godot, when the order of rooms must stay fixed while the shape changes, use [Edgar.Godot](../references/edgar-godot.md) and test locks and keys on the graph.
 
 ## Output contract
 

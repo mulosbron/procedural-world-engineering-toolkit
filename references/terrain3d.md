@@ -84,3 +84,7 @@ All terrain is **non-navigable by default**.
 - **GDScript / C#:** Typed C# wrappers live under `namespace TokisanGames;` (or access via `ClassDB.Instantiate` / `Call` / `Set` reflection).
 - **Lighting / Shading Caveats:** Lightmaps are **not supported** (no static mesh/UV2; use SDFGI/VoxelGI). For day/night cycles where sun dips below terrain, toggle light energy/visibility instead of adding/removing `DirectionalLight3D` nodes mid-frame, or enable `cull_disabled` in a shader override.
 - **Source Build (`SConstruct`):** Uses `godot-cpp` + SCons (`ARGUMENTS.setdefault("api_version", "4.6")`); outputs shared library under `project/addons/terrain_3d/bin/`.
+
+## Ground textures from code
+
+For bark, rock and soil textures in many versions without photos, see [mapsynth](https://github.com/mulosbron/game-asset-engineering-toolkit/blob/main/references/mapsynth.md) in game-asset-engineering-toolkit. It also explains how to redraw only the ground tiles touched by wheels, feet or rain.

@@ -13,6 +13,7 @@ This toolkit contains no code, art or text copied from the projects below. They 
 | [MarkovJunior](https://github.com/mxgmn/MarkovJunior) | Maxim Gumin | MIT | Rewrite-rule reference; clone it to run |
 | [LDtk](https://github.com/deepnight/ldtk) | Sébastien Bénard (deepnight) | MIT | Level editor reference |
 | [godot_voxel](https://github.com/Zylann/godot_voxel) | Zylann | MIT | Godot voxel terrain reference |
+| [Edgar.Godot](https://github.com/RickyYCheng/Edgar.Godot) | RickyYCheng | MIT | Room graph dungeon generator for Godot, linked only |
 | [Terrain3D](https://github.com/TokisanGames/Terrain3D) | Tokisan Games | MIT | Godot heightmap terrain reference |
 | [Wang tiles explained](https://www.spritecook.ai/blog/wang-tiles-explained) | SpriteCook | Not found | Linked example atlas; the Wang script was written separately |
 | [Wave Function Collapse explained](https://www.spritecook.ai/blog/wave-function-collapse-explained) | SpriteCook | Not found | Linked village example; the solver and rulesets here were written separately |

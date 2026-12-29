@@ -44,6 +44,8 @@ Transparent corners show the background. Draw water under the coast on a lower l
 
 Unity uses rule tiles, Tiled uses terrain sets, and any engine can use a bitmask table. The masks stay the same, but the bit order differs, so write yours down next to the table.
 
+To generate a 47-tile set for Tiled or Godot instead of drawing one, see [opengamekit](https://github.com/mulosbron/game-asset-engineering-toolkit/blob/main/references/opengamekit.md) in game-asset-engineering-toolkit.
+
 ## Checks
 
 - Draw a test map with every case: single cell, one-cell bridge, diagonal contact, inner corner, map edge.
